@@ -1,66 +1,29 @@
-## Foundry
+# MessageBoard - 链上留言板
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+一个简单、安全、gas 友好的 Solidity 留言板合约，支持：
 
-Foundry consists of:
+- 任何人发布留言（限 280 字符）
+- 用户删除自己的留言
+- 按用户查看所有留言
+- 通过全局唯一 ID 查询单条留言
+- 事件监听（MessagePosted）
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## 技术栈
 
-## Documentation
+- Solidity ^0.8.18
+- Foundry（测试、部署、脚本）
+- 部署网络：Sepolia 测试网
 
-https://book.getfoundry.sh/
+## 合约地址（Sepolia）
 
-## Usage
+**0x57B1eD92BDe4763d6cd42050F5B484FA5D9706d9**  
+[在 Sepolia Etherscan 查看](https://sepolia.etherscan.io/address/0x57B1eD92BDe4763d6cd42050F5B484FA5D9706d9#code)
 
-### Build
+## 快速开始
 
-```shell
-$ forge build
-```
+### 安装 Foundry
 
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+```bash
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
 ```
