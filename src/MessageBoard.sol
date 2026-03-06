@@ -37,12 +37,7 @@ contract MessageBoard {
     // 可选：id → owner 的反向映射（方便通过 id 快速找到属于谁）
     mapping(uint256 => address) public messageToOwner;
 
-    event MessagePosted(
-        uint256 indexed messageId,
-        address indexed sender,
-        string content,
-        uint256 timestamp
-    );
+    event MessagePosted(uint256 indexed messageId, address indexed sender, string content, uint256 timestamp);
 
     /**
      * @notice 任何人可以发布留言
@@ -55,12 +50,8 @@ contract MessageBoard {
             revert("content length greater than 280");
         }
         uint256 newId = ++messageIdCounter;
-        Message memory newMessage = Message({
-            id: newId,
-            sender: msg.sender,
-            content: _content,
-            timestamp: block.timestamp
-        });
+        Message memory newMessage =
+            Message({id: newId, sender: msg.sender, content: _content, timestamp: block.timestamp});
         userMessages[msg.sender].push(newMessage);
 
         // 保存 id → owner 映射（可选，但强烈推荐）
@@ -94,9 +85,7 @@ contract MessageBoard {
         Message[] storage messages = userMessages[msg.sender];
         require(_index < messages.length, "Invalid message index");
         require(
-            bytes(_newContent).length > 0 &&
-                bytes(_newContent).length <= MAX_CONTENT_LENGTH,
-            "Invalid content length"
+            bytes(_newContent).length > 0 && bytes(_newContent).length <= MAX_CONTENT_LENGTH, "Invalid content length"
         );
 
         // 可选：限制只能在发帖后 1 小时内编辑
@@ -112,9 +101,7 @@ contract MessageBoard {
      * @param _user 用户地址
      * @return 用户的所有留言（包含 sender, content, timestamp）
      */
-    function getUserMessages(
-        address _user
-    ) public view returns (Message[] memory) {
+    function getUserMessages(address _user) public view returns (Message[] memory) {
         return userMessages[_user];
     }
 
@@ -136,9 +123,7 @@ contract MessageBoard {
     /**
      * @notice 通过messageId查找消息
      */
-    function getMessageById(
-        uint256 _messageId
-    ) public view returns (Message memory) {
+    function getMessageById(uint256 _messageId) public view returns (Message memory) {
         address owner = messageToOwner[_messageId];
         require(owner != address(0), "Message does not exist");
 

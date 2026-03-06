@@ -20,11 +20,9 @@ contract MessageBoardTest is Test {
         vm.prank(user2);
         messageBoard.postMessage("user2 message1");
 
-        MessageBoard.Message[] memory user1Messages = messageBoard
-            .getUserMessages(user1);
+        MessageBoard.Message[] memory user1Messages = messageBoard.getUserMessages(user1);
 
-        MessageBoard.Message[] memory user2Messages = messageBoard
-            .getUserMessages(user2);
+        MessageBoard.Message[] memory user2Messages = messageBoard.getUserMessages(user2);
 
         assertEq(user1Messages.length, 1);
         assertEq(user1Messages[0].content, "user1 message1");
@@ -57,10 +55,8 @@ contract MessageBoardTest is Test {
         vm.prank(user1);
         messageBoard.deleteMessage(0);
 
-        MessageBoard.Message[] memory user1Messages = messageBoard
-            .getUserMessages(user1);
-        MessageBoard.Message[] memory user2Messages = messageBoard
-            .getUserMessages(user2);
+        MessageBoard.Message[] memory user1Messages = messageBoard.getUserMessages(user1);
+        MessageBoard.Message[] memory user2Messages = messageBoard.getUserMessages(user2);
 
         assertEq(user1Messages.length, 1);
         assertEq(user1Messages[0].content, "user1 message2");
@@ -116,9 +112,7 @@ contract MessageBoardTest is Test {
         vm.prank(user1);
         messageBoard.postMessage("msg2");
 
-        MessageBoard.Message[] memory messages = messageBoard.getUserMessages(
-            user1
-        );
+        MessageBoard.Message[] memory messages = messageBoard.getUserMessages(user1);
         assertEq(messages.length, 2);
         assertEq(messages[0].content, "msg1");
         assertEq(messages[1].content, "msg2");
@@ -152,9 +146,7 @@ contract MessageBoardTest is Test {
         vm.prank(user1);
         messageBoard.editMessage(0, "new content");
 
-        MessageBoard.Message[] memory msgs = messageBoard.getUserMessages(
-            user1
-        );
+        MessageBoard.Message[] memory msgs = messageBoard.getUserMessages(user1);
         assertEq(msgs[0].content, "new content");
     }
 }

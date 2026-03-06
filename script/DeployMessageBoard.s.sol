@@ -15,10 +15,7 @@ contract DeployMessageBoard is Script {
 
         // 可选：部署后立即测试一下
         messageBoard.postMessage("Hello from deploy script");
-        console.log(
-            "Posted a test message, owner message count:",
-            messageBoard.getMyMessageCount()
-        );
+        console.log("Posted a test message, owner message count:", messageBoard.getMyMessageCount());
 
         vm.stopBroadcast();
     }
